@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<style>
+  body { font-family: Inter, system-ui, sans-serif; background:#f8f9fa; margin:0; padding:16px; }
+  h1 { font-size:14px; margin:0 0 12px; }
+  h2 { font-size:12px; margin:16px 0 6px; text-transform:uppercase; color:#555; }
+  .select-all { display:inline-block; font-size:11px; color:#007aff; cursor:pointer; margin-bottom:4px; }
+  .formats { display:grid; grid-template-columns: 1fr 1fr; gap:4px 8px; }
+  label { font-size:12px; display:flex; gap:6px; align-items:center; }
+  .actions { display:flex; gap:8px; margin-top:16px; }
+  button { flex:1; padding:10px 12px; background:#007aff; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:13px; }
+  button:hover { background:#005fe0; }
+</style>
+</head>
+<body>
+  <h1>Multi-Format Visual Generator</h1>
+
+  <h2>Verticali</h2>
+  <div class="select-all" data-cat="vertical">Seleziona tutti</div>
+  <div class="formats vertical">
+    <label><input type="checkbox" value="1080x1920">1080×1920</label>
+    <label><input type="checkbox" value="920x1000">920×1000</label>
+    <label><input type="checkbox" value="850x1134">850×1134</label>
+    <label><input type="checkbox" value="500x856">500×856</label>
+  </div>
+
+  <h2>Quadrati</h2>
+  <div class="select-all" data-cat="square">Seleziona tutti</div>
+  <div class="formats square">
+    <label><input type="checkbox" value="1080x1080">1080×1080</label>
+  </div>
+
+  <h2>Orizzontali</h2>
+  <div class="select-all" data-cat="horizontal">Seleziona tutti</div>
+  <div class="formats horizontal">
+    <label><input type="checkbox" value="1200x630">1200×630</label>
+    <label><input type="checkbox" value="1920x1080">1920×1080</label>
+    <label><input type="checkbox" value="828x315">828×315</label>
+    <label><input type="checkbox" value="1200x628">1200×628</label>
+    <label><input type="checkbox" value="1200x600">1200×600</label>
+    <label><input type="checkbox" value="1920x560">1920×560</label>
+    <label><input type="checkbox" value="2800x800">2800×800</label>
+    <label><input type="checkbox" value="2800x1200">2800×1200</label>
+    <label><input type="checkbox" value="1730x722">1730×722</label>
+    <label><input type="checkbox" value="1805x1200">1805×1200</label>
+    <label><input type="checkbox" value="1900x1000">1900×1000</label>
+    <label><input type="checkbox" value="2560x856">2560×856</label>
+  </div>
+
+  <div class="actions">
+    <button id="generate">Genera</button>
+    <button id="selectAll">Tutti</button>
+  </div>
+
+<script>
+  function checkedValues() {
+    var boxes = document.querySelectorAll('input[type="checkbox"]:checked');
+    var out = [];
+    for (var i=0;i<boxes.length;i++) out.push(boxes[i].value);
+    return Array.from(new Set(out));
+  }
+  document.getElementById('generate').onclick = function () {
+    parent.postMessage({ pluginMessage: { type: 'generate', sizes: checkedValues() } }, '*');
+  };
+
+  function selectAllIn(cat) {
+    var list = document.querySelectorAll('.' + cat + ' input[type="checkbox"]');
+    for (var i=0;i<list.length;i++) list[i].checked = true;
+  }
+  var catSelectors = document.querySelectorAll('.select-all');
+  for (var i=0;i<catSelectors.length;i++) {
+    catSelectors[i].addEventListener('click', function(e){
+      selectAllIn(e.target.getAttribute('data-cat'));
+    });
+  }
+  document.getElementById('selectAll').onclick = function () {
+    var all = document.querySelectorAll('input[type="checkbox"]');
+    for (var i=0;i<all.length;i++) all[i].checked = true;
+  };
+</script>
+</body>
+</html>

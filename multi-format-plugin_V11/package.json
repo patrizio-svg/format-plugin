@@ -1,0 +1,6 @@
+{
+  "name": "multi-format-visuals-generator",
+  "private": true,
+  "scripts": { "build": "esbuild code.ts --bundle --outfile=code.js --target=es2018" },
+  "devDependencies": { "esbuild": "^0.23.0" }
+}
